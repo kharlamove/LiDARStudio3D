@@ -4,7 +4,7 @@ import Combine
 import simd
 
 @MainActor
-final class ScannerModel: ObservableObject {
+final class ScannerModel: NSObject, ObservableObject {
     let session = ARSession()
     @Published private(set) var isScanning = false
     @Published private(set) var pointCount = 0
@@ -18,7 +18,10 @@ final class ScannerModel: ObservableObject {
     private var meshChunks: [UUID: MeshChunk] = [:]
     private let maxPoints = 1_000_000
 
-    init() { session.delegate = self }
+    override init() {
+        super.init()
+        session.delegate = self
+    }
 
     func startScan() {
         guard ARWorldTrackingConfiguration.isSupported else {

@@ -16,14 +16,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-    B00000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARStudio3D/App/LiDARStudio3DApp.swift; sourceTree = "<group>"; };
-    B00000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARStudio3D/App/ContentView.swift; sourceTree = "<group>"; };
-    B00000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARStudio3D/Scanner/ScannerPreview.swift; sourceTree = "<group>"; };
-    B00000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARStudio3D/Scanner/ScannerModel.swift; sourceTree = "<group>"; };
-    B00000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARStudio3D/UI/ShareSheet.swift; sourceTree = "<group>"; };
-    B00000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = LiDARStudio3D/Resources/en.lproj/Localizable.strings; sourceTree = "<group>"; };
-    B00000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = LiDARStudio3D/Resources/ru.lproj/Localizable.strings; sourceTree = "<group>"; };
-    B00000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = LiDARStudio3D/Resources/Info.plist; sourceTree = "<group>"; };
+    B00000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiDARStudio3D/App/LiDARStudio3DApp.swift"; sourceTree = "<group>"; };
+    B00000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiDARStudio3D/App/ContentView.swift"; sourceTree = "<group>"; };
+    B00000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiDARStudio3D/Scanner/ScannerPreview.swift"; sourceTree = "<group>"; };
+    B00000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiDARStudio3D/Scanner/ScannerModel.swift"; sourceTree = "<group>"; };
+    B00000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiDARStudio3D/UI/ShareSheet.swift"; sourceTree = "<group>"; };
+    B00000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = "LiDARStudio3D/Resources/en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+    B00000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = "LiDARStudio3D/Resources/ru.lproj/Localizable.strings"; sourceTree = "<group>"; };
+    B00000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "LiDARStudio3D/Resources/Info.plist"; sourceTree = "<group>"; };
     B00000000000000000000019 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiDARStudio3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -37,7 +37,7 @@
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-    B00000000000000000000061 = {isa = PBXProject; attributes = {BuildIndependentTargetsIn parallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = B00000000000000000000071; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, ru, Base,); mainGroup = B00000000000000000000030; productRefGroup = B00000000000000000000041; projectDirPath = ""; projectRoot = ""; targets = (B00000000000000000000060,); };
+    B00000000000000000000061 = {isa = PBXProject; attributes = {"BuildIndependentTargetsIn parallel" = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = B00000000000000000000071; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, ru, Base,); mainGroup = B00000000000000000000030; productRefGroup = B00000000000000000000041; projectDirPath = ""; projectRoot = ""; targets = (B00000000000000000000060,); };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -53,8 +53,8 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-    B00000000000000000000072 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = LiDARStudio3D/Resources/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiDARStudio3D; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
-    B00000000000000000000073 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = LiDARStudio3D/Resources/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiDARStudio3D; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+    B00000000000000000000072 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "LiDARStudio3D/Resources/Info.plist"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiDARStudio3D; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+    B00000000000000000000073 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "LiDARStudio3D/Resources/Info.plist"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.LiDARStudio3D; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
     B00000000000000000000074 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos;}; name = Debug; };
     B00000000000000000000075 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos;}; name = Release; };
 /* End XCBuildConfiguration section */

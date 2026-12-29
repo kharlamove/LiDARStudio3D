@@ -8,17 +8,31 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: lidarstudio3d-build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Select Xcode
+
+      - name: Select Xcode and validate project file
+        shell: bash
         run: |
-          xcodebuild -version
-          xcodebuild -list -project LiDARStudio3D.xcodeproj
+          set -o pipefail
+          mkdir -p diagnostics
+          xcodebuild -version | tee diagnostics/xcode-version.txt
+          echo "Checking project file syntax..."
+          plutil -lint LiDARStudio3D.xcodeproj/project.pbxproj 2>&1 | tee diagnostics/project-lint.txt
+          echo "Listing Xcode targets..."
+          xcodebuild -list -project LiDARStudio3D.xcodeproj 2>&1 | tee diagnostics/xcode-list.txt
+
       - name: Build unsigned app
+        shell: bash
         run: |
           set -o pipefail
           xcodebuild -project LiDARStudio3D.xcodeproj \
@@ -28,19 +42,33 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            clean build
+            clean build 2>&1 | tee diagnostics/build.log
+
       - name: Package IPA
+        shell: bash
         run: |
+          set -euo pipefail
           APP_PATH="build/Build/Products/Release-iphoneos/LiDARStudio3D.app"
           test -d "$APP_PATH"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           /usr/bin/zip -qry LiDARStudio3D-unsigned.ipa Payload
           ls -lh LiDARStudio3D-unsigned.ipa
+
       - name: Upload IPA artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: LiDARStudio3D-unsigned-IPA
           path: LiDARStudio3D-unsigned.ipa
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiDARStudio3D-build-diagnostics
+          path: diagnostics/
+          if-no-files-found: warn
           retention-days: 7

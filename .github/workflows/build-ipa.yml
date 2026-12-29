@@ -1,0 +1,46 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project LiDARStudio3D.xcodeproj
+      - name: Build unsigned app
+        run: |
+          set -o pipefail
+          xcodebuild -project LiDARStudio3D.xcodeproj \
+            -scheme LiDARStudio3D \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            clean build
+      - name: Package IPA
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/LiDARStudio3D.app"
+          test -d "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          /usr/bin/zip -qry LiDARStudio3D-unsigned.ipa Payload
+          ls -lh LiDARStudio3D-unsigned.ipa
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiDARStudio3D-unsigned-IPA
+          path: LiDARStudio3D-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
